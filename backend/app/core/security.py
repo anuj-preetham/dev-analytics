@@ -1,14 +1,15 @@
 from datetime import datetime, timedelta, timezone
-
+import os
+from app.core.config import SECRET_KEY
 import jwt
 from pwdlib import PasswordHash
 
 password_hash = PasswordHash.recommended()
 
-SECRET_KEY = "dev-secret-key-change-later"
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
+print(SECRET_KEY)  # Debugging line to check if SECRET_KEY is loaded correctly
 
 def hash_password(password: str) -> str:
     return password_hash.hash(password)
