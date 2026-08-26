@@ -86,7 +86,7 @@ def github_login(current_user: User = Depends(get_current_user)):
     params = {
         "client_id": GITHUB_CLIENT_ID,
         "redirect_uri": "http://localhost:8000/auth/github/callback",
-        "scope": "read:user user:email",
+        "scope": "repo read:user user:email",
         "state": state,
     }
 
@@ -173,4 +173,5 @@ async def github_callback(code: str, state: str, db: Session = Depends(get_db)):
         "developer_analytics_user_id": user_id,
         "github_id": github_account.github_user_id,
         "github_username": github_account.username,
+        "scope": token_data.get("scope"),
     }
